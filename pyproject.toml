@@ -1,0 +1,37 @@
+[project]
+name = "fmcw-radar-dsp"
+version = "0.1.0"
+description = "Educational FMCW radar DSP chain: beat-signal simulation, range-Doppler maps and 2D CA-CFAR detection."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Cem C." }]
+keywords = ["fmcw", "radar", "signal-processing", "cfar", "doppler"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "scipy>=1.17.1",
+]
+
+[project.scripts]
+fmcw-radar-demo = "fmcw_radar.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fmcw_radar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
